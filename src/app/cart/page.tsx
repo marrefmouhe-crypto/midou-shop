@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
-import { fmt } from "@/lib/format";
+import { fmt, sizeText } from "@/lib/format";
 import { Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
 
 export default function CartPage() {
@@ -19,7 +19,7 @@ export default function CartPage() {
                 <Link href={`/product/${i.slug}`} className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-night">{i.imageId ? <img src={`/api/images/${i.imageId}`} alt={i.name} className="w-full h-full object-cover" /> : <span className="grid place-items-center w-full h-full text-gold font-black">EI</span>}</Link>
                 <div className="flex-1 min-w-0">
                   <Link href={`/product/${i.slug}`} className="font-extrabold hover:text-gold block truncate">{i.name}</Link>
-                  <p className="text-xs text-cream/60 mt-0.5">الحجم: {i.sizeMl} مل — {fmt(i.price)}</p>
+                  <p className="text-xs text-cream/60 mt-0.5">{sizeText(i.sizeMl)} — {fmt(i.price)}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <div className="flex items-center border border-gold/50 rounded-full">
                       <button onClick={() => setQty(i.key, i.qty + 1)} className="w-8 h-8 grid place-items-center text-gold font-black">+</button>

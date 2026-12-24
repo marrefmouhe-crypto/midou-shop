@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { fmt } from "@/lib/format";
+import { fmt, sizeText } from "@/lib/format";
 import { ShoppingBag, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -18,11 +18,11 @@ export default function BuyBox({ product, sizes }: { product: { id: string; slug
   const out = !size || size.stock <= 0;
   return (
     <div className="card rounded-2xl p-5 mt-5">
-      <h2 className="font-extrabold text-gold">اختر الحجم (مل)</h2>
+      <h2 className="font-extrabold text-gold">{sizes.every(s => s.sizeMl <= 1) ? "السعر" : "اختر الحجم (مل)"}</h2>
       <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
         {sizes.map(s => (
           <button key={s.id} onClick={() => { setSel(s.id); setQty(1); }} className={`rounded-xl border p-3 text-center transition ${sel === s.id ? "bg-gold text-night border-gold" : "border-gold/40 hover:border-gold"}`}>
-            <span className="block font-black">{s.sizeMl} مل</span>
+            <span className="block font-black">{sizeText(s.sizeMl)}</span>
             <span className={`block text-sm font-bold mt-0.5 ${sel === s.id ? "text-night" : "text-gold"}`}>{fmt(s.price)}</span>
             <span className={`block text-[11px] mt-1 ${s.stock > 0 ? "opacity-70" : "text-red-400"}`}>{s.stock > 0 ? `المخزون: ${s.stock}` : "نفد المخزون"}</span>
           </button>

@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const [size] = await db.select().from(productSizes).where(eq(productSizes.id, String(it.sizeId))).limit(1);
     if (!size) return NextResponse.json({ error: "منتج غير موجود" }, { status: 400 });
     const qty = Math.max(1, Math.min(20, Number(it.qty || 1)));
-    if (size.stock < qty) return NextResponse.json({ error: `المخزون غير كافٍ للحجم ${size.sizeMl} مل` }, { status: 400 });
+    if (size.stock < qty) return NextResponse.json({ error: `المخزون غير كافٍ لهذا المنتج` }, { status: 400 });
     const [prod] = await db.select().from(productSizes).where(eq(productSizes.id, size.id)).limit(1);
     void prod;
     subtotal += size.price * qty;

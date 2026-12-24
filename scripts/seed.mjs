@@ -31,6 +31,8 @@ try {
     console.log("seed: الجداول غير موجودة بعد. شغّل: npx drizzle-kit push ثم أعد النشر");
   } else {
     await client.query("create table if not exists seed_log (key text primary key)");
+    // الأقسام الجديدة (خارج المعاملة حتى يمكن استعمالها بعدها)
+    for (const c of ["watches", "acc_women", "acc_men", "packs"]) await client.query(`alter type category add value if not exists '${c}'`);
     await client.query("begin");
     const once = async (key) => (await client.query("insert into seed_log (key) values ($1) on conflict do nothing", [key])).rowCount === 1;
     if (await once("price-2500")) await client.query("update product_sizes set price = $1", [PRICE]);
@@ -50,6 +52,11 @@ try {
         await client.query("insert into product_images (product_id, data, sort_order) values ($1,$2,$3)", [id, data, i - 1]);
       }
       console.log("seed: أضيف", p.name);
+    }
+    if (await once("categories-v1")) {
+      const move = (c, slugs) => client.query("update products set category = $1 where category = 'unisex' and slug = any($2)", [c, slugs]);
+      await move("men", ["travel-men", "valentino-born-in-roma-intense"]);
+      await move("women", ["pink-perfume", "good-girl", "kayali-yum-boujee-marshmallow-81", "kayali-eden-juicy-apple-01"]);
     }
     await client.query("commit");
   }

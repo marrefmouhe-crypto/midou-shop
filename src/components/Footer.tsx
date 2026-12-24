@@ -1,4 +1,6 @@
 import Link from "next/link";
+import logo from "@/assets/logo-full.jpg";
+import { WHATSAPP, WHATSAPP_URL, INSTAGRAM } from "@/lib/format";
 import { Truck, Banknote, ShieldCheck, Phone } from "lucide-react";
 
 export default function Footer() {
@@ -6,8 +8,10 @@ export default function Footer() {
     <footer className="border-t border-gold/30 bg-card mt-16">
       <div className="max-w-7xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-4">
         <div>
-          <p className="font-black text-2xl gold-text">EI STORE</p>
-          <p className="text-cream/70 text-sm mt-2 leading-relaxed">عطور فاخرة مختارة بعناية. الدفع عند الاستلام والتوصيل لجميع ولايات الوطن.</p>
+          <img src={logo.src} alt="EI STORE" className="w-36 h-auto" />
+          <p className="text-cream/70 text-sm mt-2 leading-relaxed">عطور وساعات وإكسسوارات مختارة بعناية. الدفع عند الاستلام والتوصيل لجميع ولايات الوطن.</p>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="block mt-3 text-sm font-bold text-gold">واتساب: <span dir="ltr">{WHATSAPP}</span></a>
+          {INSTAGRAM && <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noreferrer" className="block mt-1 text-sm font-bold text-gold">انستقرام: <span dir="ltr">@{INSTAGRAM}</span></a>}
         </div>
         <div>
           <p className="font-extrabold text-gold mb-3">روابط سريعة</p>

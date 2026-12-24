@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { fmt, STATUS_LABEL } from "@/lib/format";
+import { fmt, STATUS_LABEL, CATEGORIES, CATEGORY_LABEL, isPerfume, sizeText } from "@/lib/format";
 import { Plus, Pencil, Trash2, LogOut, Upload, X, Package, ShoppingBag, MapPin, MessageSquare, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -117,6 +117,10 @@ export default function Dashboard() {
             <h2 className="font-black text-xl text-gold flex items-center gap-2"><Plus className="w-5 h-5" /> {editing ? "تعديل منتج" : "إضافة منتج جديد"}</h2>
             <input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="اسم العطر *" className="input" />
             <input value={form.slug} onChange={e => setForm({ ...form, slug: e.target.value })} placeholder="الرابط (slug) — يُولّد تلقائياً إن تركته فارغاً" className="input" dir="ltr" style={{ textAlign: "right" }} />
+            <select value={form.category} onChange={e => { const category = e.target.value; setForm(f => ({ ...f, category, sizes: isPerfume(category) ? f.sizes.map(s => ({ ...s, sizeMl: s.sizeMl > 1 ? s.sizeMl : 100 })) : [{ sizeMl: 1, price: isPerfume(f.category) ? 0 : f.sizes[0]?.price ?? 0, stock: f.sizes[0]?.stock ?? 0 }] })); }} className="input">
+              {CATEGORIES.map(([c, t]) => <option key={c} value={c}>{t}</option>)}
+              <option value="unisex">{CATEGORY_LABEL.unisex}</option>
+            </select>
             <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="وصف العطر" rows={3} className="input" />
             <textarea value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} placeholder="مكونات العطر (مقدمة، قلب، قاعدة...)" rows={3} className="input" />
             <label className="flex items-center gap-2 font-bold text-sm"><input type="checkbox" checked={form.isBestSeller} onChange={e => setForm({ ...form, isBestSeller: e.target.checked })} className="w-5 h-5 accent-[#D4AF37]" /> الأكثر مبيعاً</label>
@@ -136,16 +140,16 @@ export default function Dashboard() {
             </div>
 
             <div>
-              <p className="font-bold text-sm mb-2">الأحجام والأسعار والمخزون (دج)</p>
+              <p className="font-bold text-sm mb-2">{isPerfume(form.category) ? "الأحجام (مل) والأسعار والمخزون" : "السعر (دج) والمخزون"}</p>
               {form.sizes.map((s, i) => (
-                <div key={i} className="grid grid-cols-4 gap-2 mb-2">
-                  <input type="number" min="1" value={s.sizeMl} onChange={e => setForm(f => ({ ...f, sizes: f.sizes.map((x, j) => j === i ? { ...x, sizeMl: Number(e.target.value) } : x) }))} placeholder="مل" className="input !px-2 text-center" />
+                <div key={i} className={`grid gap-2 mb-2 ${isPerfume(form.category) ? "grid-cols-4" : "grid-cols-2"}`}>
+                  {isPerfume(form.category) && <input type="number" min="1" value={s.sizeMl} onChange={e => setForm(f => ({ ...f, sizes: f.sizes.map((x, j) => j === i ? { ...x, sizeMl: Number(e.target.value) } : x) }))} placeholder="مل" className="input !px-2 text-center" />}
                   <input type="number" min="0" value={s.price} onChange={e => setForm(f => ({ ...f, sizes: f.sizes.map((x, j) => j === i ? { ...x, price: Number(e.target.value) } : x) }))} placeholder="السعر" className="input !px-2 text-center" />
                   <input type="number" min="0" value={s.stock} onChange={e => setForm(f => ({ ...f, sizes: f.sizes.map((x, j) => j === i ? { ...x, stock: Number(e.target.value) } : x) }))} placeholder="المخزون" className="input !px-2 text-center" />
-                  <button type="button" onClick={() => setForm(f => ({ ...f, sizes: f.sizes.filter((_, j) => j !== i) }))} className="rounded-xl border border-red-400/40 text-red-300 grid place-items-center"><Trash2 className="w-4 h-4" /></button>
+                  {isPerfume(form.category) && <button type="button" onClick={() => setForm(f => ({ ...f, sizes: f.sizes.filter((_, j) => j !== i) }))} className="rounded-xl border border-red-400/40 text-red-300 grid place-items-center"><Trash2 className="w-4 h-4" /></button>}
                 </div>
               ))}
-              <button type="button" onClick={() => setForm(f => ({ ...f, sizes: [...f.sizes, { sizeMl: 100, price: 2500, stock: 0 }] }))} className="text-gold font-bold text-sm flex items-center gap-1"><Plus className="w-4 h-4" /> إضافة حجم</button>
+              {isPerfume(form.category) && <button type="button" onClick={() => setForm(f => ({ ...f, sizes: [...f.sizes, { sizeMl: 100, price: 2500, stock: 0 }] }))} className="text-gold font-bold text-sm flex items-center gap-1"><Plus className="w-4 h-4" /> إضافة حجم</button>}
             </div>
             <button disabled={busy} className="btn-gold w-full py-3 rounded-full flex items-center justify-center gap-2">{busy && <Loader2 className="w-5 h-5 animate-spin" />}{editing ? "حفظ التعديلات" : "إضافة المنتج"}</button>
             {editing && <button type="button" onClick={() => { setEditing(null); setForm(emptyForm); setExistingImages([]); }} className="w-full py-2 text-cream/60 font-bold text-sm">إلغاء التعديل</button>}
@@ -159,8 +163,8 @@ export default function Dashboard() {
                 <span className="w-16 h-16 rounded-xl overflow-hidden bg-night shrink-0">{p.imageId ? <img src={`/api/images/${p.imageId}`} alt="" className="w-full h-full object-cover" /> : <span className="grid place-items-center w-full h-full text-gold font-black">EI</span>}</span>
                 <div className="flex-1 min-w-0">
                   <p className="font-extrabold truncate">{p.name}</p>
-                  <p className="text-xs text-cream/60 mt-0.5">{p.sizes.length} حجم — مخزون {p.sizes.reduce((a, b) => a + b.stock, 0)} — {p.isActive ? "ظاهر" : "مخفي"}{p.isBestSeller ? " — الأكثر مبيعاً" : ""}</p>
-                  <p className="text-xs text-gold font-bold mt-0.5">{p.sizes.map(s => `${s.sizeMl}مل: ${fmt(s.price)}`).join(" | ")}</p>
+                  <p className="text-xs text-cream/60 mt-0.5">{CATEGORY_LABEL[p.category]} — {p.sizes.length} حجم — مخزون {p.sizes.reduce((a, b) => a + b.stock, 0)} — {p.isActive ? "ظاهر" : "مخفي"}{p.isBestSeller ? " — الأكثر مبيعاً" : ""}</p>
+                  <p className="text-xs text-gold font-bold mt-0.5">{p.sizes.map(s => `${sizeText(s.sizeMl)}: ${fmt(s.price)}`).join(" | ")}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <button onClick={() => startEdit(p)} className="w-10 h-10 grid place-items-center rounded-full bg-gold text-night" aria-label="تعديل"><Pencil className="w-4 h-4" /></button>
@@ -192,7 +196,7 @@ export default function Dashboard() {
                   {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
-              <div className="mt-3 border-t border-gold/20 pt-3 text-sm space-y-1">{o.items.map((it, i) => <p key={i} className="text-cream/80">{it.productName} — {it.sizeMl} مل × {it.quantity} = <span className="text-gold font-bold">{fmt(it.price * it.quantity)}</span></p>)}</div>
+              <div className="mt-3 border-t border-gold/20 pt-3 text-sm space-y-1">{o.items.map((it, i) => <p key={i} className="text-cream/80">{it.productName} — {sizeText(it.sizeMl)} × {it.quantity} = <span className="text-gold font-bold">{fmt(it.price * it.quantity)}</span></p>)}</div>
             </div>
           ))}
         </div>

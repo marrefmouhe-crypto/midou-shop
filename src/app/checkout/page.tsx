@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
-import { fmt } from "@/lib/format";
+import { fmt, sizeText } from "@/lib/format";
 import { useRouter } from "next/navigation";
 import { Banknote, Home, Building2, Loader2 } from "lucide-react";
 
@@ -61,7 +61,7 @@ export default function CheckoutPage() {
         </form>
         <aside className="card rounded-2xl p-5 lg:col-span-2 h-fit">
           <h2 className="font-extrabold text-gold">ملخص الطلب</h2>
-          <div className="mt-4 space-y-3">{items.map(i => <div key={i.key} className="flex justify-between gap-3 text-sm"><span>{i.name} <span className="text-cream/50">({i.sizeMl} مل × {i.qty})</span></span><span className="font-bold shrink-0">{fmt(i.price * i.qty)}</span></div>)}</div>
+          <div className="mt-4 space-y-3">{items.map(i => <div key={i.key} className="flex justify-between gap-3 text-sm"><span>{i.name} <span className="text-cream/50">({sizeText(i.sizeMl)} × {i.qty})</span></span><span className="font-bold shrink-0">{fmt(i.price * i.qty)}</span></div>)}</div>
           <div className="border-t border-gold/30 mt-4 pt-4 space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-cream/70">المجموع الفرعي</span><span>{fmt(subtotal)}</span></div>
             <div className="flex justify-between"><span className="text-cream/70">التوصيل</span><span>{wilaya ? fmt(fee) : "اختر الولاية"}</span></div>

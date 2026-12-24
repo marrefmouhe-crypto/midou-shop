@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Send, CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
+import { Send, CheckCircle2, Phone, AtSign, MapPin } from "lucide-react";
+
+import { WHATSAPP, WHATSAPP_URL, INSTAGRAM } from "@/lib/format";
 
 export default function Contact() {
   const [f, setF] = useState({ name: "", phone: "", message: "" });
@@ -18,8 +20,8 @@ export default function Contact() {
       <p className="text-cream/60 mt-2 text-sm">أرسل لنا رسالتك وسنرد عليك في أقرب وقت</p>
       <div className="grid gap-6 md:grid-cols-5 mt-6">
         <div className="md:col-span-2 space-y-3">
-          {[[Phone, "الهاتف / واتساب", "أضف رقمك من لوحة التحكم أو صفحة التواصل"], [Mail, "البريد الإلكتروني", "support@ei-store.dz"], [MapPin, "التوصيل", "جميع ولايات الوطن — للمنزل أو للمكتب"]].map(([Icon, t, d]: any) => (
-            <div key={t} className="card rounded-2xl p-4 flex gap-3"><span className="w-11 h-11 rounded-full bg-gold text-night grid place-items-center shrink-0"><Icon className="w-5 h-5" /></span><div><p className="font-extrabold text-gold">{t}</p><p className="text-sm text-cream/70 mt-0.5">{d}</p></div></div>
+          {([[Phone, "واتساب / الهاتف", WHATSAPP, WHATSAPP_URL], [AtSign, "انستقرام", INSTAGRAM ? "@" + INSTAGRAM : "قريباً", INSTAGRAM ? `https://instagram.com/${INSTAGRAM}` : ""], [MapPin, "التوصيل", "جميع ولايات الوطن — للمنزل أو للمكتب", ""]] as const).map(([Icon, t, d, href]) => (
+            <a key={t} href={href || undefined} target="_blank" rel="noreferrer" className="card rounded-2xl p-4 flex gap-3"><span className="w-11 h-11 rounded-full bg-gold text-night grid place-items-center shrink-0"><Icon className="w-5 h-5" /></span><div><p className="font-extrabold text-gold">{t}</p><p className="text-sm text-cream/70 mt-0.5" dir="auto">{d}</p></div></a>
           ))}
         </div>
         <div className="md:col-span-3">

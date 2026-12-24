@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #2A0A3D;
-  --color-card: #3D1459;
-  --color-card2: #4a1b6b;
+  --color-night: #000000;
+  --color-card: #121212;
+  --color-card2: #1f1f1f;
   --color-gold: #D4AF37;
   --color-gold2: #f0d47a;
   --color-cream: #F7F0E3;
@@ -11,17 +11,17 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: #2A0A3D; color: #F7F0E3; font-family: "Cairo", "Tajawal", system-ui, sans-serif; }
-::selection { background: #D4AF37; color: #2A0A3D; }
+body { background: #000000; color: #F7F0E3; font-family: "Cairo", "Tajawal", system-ui, sans-serif; }
+::selection { background: #D4AF37; color: #000000; }
 .gold-text { background: linear-gradient(120deg,#f5e08a,#D4AF37 45%,#b8912a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.card { background: #3D1459; border: 1px solid rgba(212,175,55,.35); }
-.btn-gold { background: #D4AF37; color: #2A0A3D; font-weight: 800; transition: .2s; }
+.card { background: #121212; border: 1px solid rgba(212,175,55,.35); }
+.btn-gold { background: #D4AF37; color: #000000; font-weight: 800; transition: .2s; }
 .btn-gold:hover { background: #f0d47a; transform: translateY(-1px); }
 .btn-gold:disabled { opacity: .5; transform: none; }
-.input { background: #2A0A3D; border: 1px solid rgba(212,175,55,.45); color: #F7F0E3; border-radius: .75rem; padding: .65rem .9rem; width: 100%; outline: none; }
+.input { background: #000000; border: 1px solid rgba(212,175,55,.45); color: #F7F0E3; border-radius: .75rem; padding: .65rem .9rem; width: 100%; outline: none; }
 .input:focus { border-color: #D4AF37; box-shadow: 0 0 0 3px rgba(212,175,55,.2); }
 .input::placeholder { color: rgba(247,240,227,.45); }
-select.input option { background: #3D1459; }
+select.input option { background: #121212; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }

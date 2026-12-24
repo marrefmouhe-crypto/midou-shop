@@ -1,6 +1,6 @@
 import { pgTable, uuid, text, integer, boolean, timestamp, pgEnum } from "drizzle-orm/pg-core";
 
-export const categoryEnum = pgEnum("category", ["men", "women", "unisex"]);
+export const categoryEnum = pgEnum("category", ["men", "women", "unisex", "watches", "acc_women", "acc_men", "packs"]);
 export const deliveryTypeEnum = pgEnum("delivery_type", ["home", "office"]);
 export const orderStatusEnum = pgEnum("order_status", ["new", "confirmed", "shipped", "delivered", "cancelled"]);
 

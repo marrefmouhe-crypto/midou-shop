@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ShoppingBag, Menu, X, Search, Sparkles } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import logo from "@/assets/logo-mark.jpg";
+import { CATEGORIES } from "@/lib/format";
 
 export default function Header() {
   const { count } = useCart();
@@ -13,8 +15,8 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-night/95 backdrop-blur border-b border-gold/30">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="w-10 h-10 rounded-full bg-gold text-night grid place-items-center font-black text-lg">EI</span>
-          <span className="leading-tight"><span className="block font-black text-xl gold-text">EI STORE</span><span className="block text-[11px] text-cream/60">عطور فاخرة</span></span>
+          <img src={logo.src} alt="EI STORE" className="h-14 w-auto" />
+          <span className="leading-tight"><span className="block font-black text-xl gold-text">EI STORE</span></span>
         </Link>
         <form className="hidden md:flex flex-1 max-w-md mx-auto relative" onSubmit={e => { e.preventDefault(); window.location.href = `/shop?q=${encodeURIComponent(q)}`; }}>
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث عن عطر..." className="input !rounded-full !py-2 ps-10" />
@@ -38,6 +40,9 @@ export default function Header() {
           {links.map(([t, h]) => <Link key={h + t} href={h} onClick={() => setOpen(false)} className="flex items-center gap-2 py-2.5 font-bold border-b border-white/5"><Sparkles className="w-4 h-4 text-gold" />{t}</Link>)}
         </div>
       )}
+      <nav className="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar">
+        {CATEGORIES.map(([c, t]) => <Link key={c} href={`/shop?category=${c}`} className="shrink-0 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-bold hover:bg-card hover:text-gold transition">{t}</Link>)}
+      </nav>
     </header>
   );
 }
