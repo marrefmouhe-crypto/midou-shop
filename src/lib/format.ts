@@ -11,5 +11,13 @@ export const sizeText = (ml: number) => (ml <= 1 ? "قطعة" : `${ml} مل`);
 export const inCategory = (productCategory: string, wanted: string) => productCategory === wanted || (productCategory === "unisex" && (wanted === "men" || wanted === "women"));
 export const STATUS_LABEL: Record<string, string> = { new: "جديد", confirmed: "مؤكد", shipped: "مرسل", delivered: "مستلم", cancelled: "ملغى" };
 export function slugify(s: string) {
-  return s.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^\u0600-\u06FFa-z0-9-]/g, "").replace(/-+/g, "-") || `product-${Date.now()}`;
+  const base = s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "product";
+
+  // اسم فيه عربية: نضيف رمزاً صغيراً حتى لا يتكرر الرابط
+  return /[\u0600-\u06FF]/.test(s) ? `${base}-${Date.now().toString(36)}` : base;
 }
