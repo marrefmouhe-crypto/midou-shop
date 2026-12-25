@@ -10,7 +10,7 @@ export default function CartPage() {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-black">سلة <span className="gold-text">التسوق</span></h1>
       {!items.length ? (
-        <div className="card rounded-2xl p-12 text-center mt-8"><ShoppingBag className="w-12 h-12 mx-auto text-gold/50" /><p className="mt-4 font-bold text-lg">سلتك فارغة</p><p className="text-cream/60 text-sm mt-1">تصفح المتجر وأضف عطرك المفضل</p><Link href="/shop" className="btn-gold inline-block mt-5 px-6 py-2.5 rounded-full">تصفح المتجر</Link></div>
+        <div className="card rounded-2xl p-12 text-center mt-8"><ShoppingBag className="w-12 h-12 mx-auto text-gold/50" /><p className="mt-4 font-bold text-lg">سلتك فارغة</p><p className="text-cream/60 text-sm mt-1">تصفح المتجر وأضف منتجك المفضل</p><Link href="/shop" className="btn-gold inline-block mt-5 px-6 py-2.5 rounded-full">تصفح المتجر</Link></div>
       ) : (
         <>
           <div className="mt-6 space-y-3">

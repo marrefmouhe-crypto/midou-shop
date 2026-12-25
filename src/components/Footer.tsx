@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="font-extrabold text-gold mb-3">اطلب الآن</p>
-          <p className="text-sm text-cream/70 mb-3">اختر عطرك المفضل واطلبه في دقائق — بدون أي دفع مسبق.</p>
+          <p className="text-sm text-cream/70 mb-3">اختر منتجك المفضل واطلبه في دقائق — بدون أي دفع مسبق.</p>
           <Link href="/shop" className="btn-gold inline-block px-5 py-2.5 rounded-full text-sm">تصفح المتجر</Link>
         </div>
       </div>

@@ -66,7 +66,7 @@ export default async function Home() {
       <section className="max-w-7xl mx-auto px-4 mt-14">
         <div className="card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
           <div className="absolute -top-20 -start-20 w-64 h-64 rounded-full bg-gold/10 blur-3xl" />
-          <h2 className="text-2xl md:text-4xl font-black">اطلب عطرك الآن — <span className="gold-text">الدفع عند الاستلام</span></h2>
+          <h2 className="text-2xl md:text-4xl font-black">اطلب منتجك الآن — <span className="gold-text">الدفع عند الاستلام</span></h2>
           <p className="text-cream/70 mt-3 max-w-lg mx-auto">املأ نموذج الطلب في دقائق وسنتصل بك لتأكيد الطلب قبل الإرسال.</p>
           <Link href="/shop" className="btn-gold inline-block mt-6 px-8 py-3 rounded-full">ابدأ التسوق</Link>
         </div>
