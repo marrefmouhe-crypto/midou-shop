@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = await getProductBySlug(slug);
+  // الأسماء العربية تصل مشفّرة في الرابط (%D8%...) فنفك تشفيرها
+  const p = await getProductBySlug(decodeURIComponent(slug));
   if (!p) notFound();
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
