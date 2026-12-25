@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Send, CheckCircle2, Phone, AtSign, MapPin } from "lucide-react";
 
+import igQr from "@/assets/instagram-qr.png";
+import qr from "@/assets/whatsapp-qr.png";
 import { WHATSAPP, WHATSAPP_URL, INSTAGRAM } from "@/lib/format";
 
 export default function Contact() {
@@ -23,6 +25,14 @@ export default function Contact() {
           {([[Phone, "واتساب / الهاتف", WHATSAPP, WHATSAPP_URL], [AtSign, "انستقرام", INSTAGRAM ? "@" + INSTAGRAM : "قريباً", INSTAGRAM ? `https://instagram.com/${INSTAGRAM}` : ""], [MapPin, "التوصيل", "جميع ولايات الوطن — للمنزل أو للمكتب", ""]] as const).map(([Icon, t, d, href]) => (
             <a key={t} href={href || undefined} target="_blank" rel="noreferrer" className="card rounded-2xl p-4 flex gap-3"><span className="w-11 h-11 rounded-full bg-gold text-night grid place-items-center shrink-0"><Icon className="w-5 h-5" /></span><div><p className="font-extrabold text-gold">{t}</p><p className="text-sm text-cream/70 mt-0.5" dir="auto">{d}</p></div></a>
           ))}
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="card rounded-2xl p-5 block text-center">
+            <img src={qr.src} alt="كود QR للتواصل عبر واتساب" className="w-44 h-44 mx-auto rounded-xl bg-white" />
+            <p className="font-extrabold text-gold mt-3">امسح الكود وتواصل معنا على واتساب</p>
+          </a>
+          <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noreferrer" className="card rounded-2xl p-5 block text-center">
+            <img src={igQr.src} alt="كود QR لصفحة الانستقرام" className="w-44 h-44 mx-auto rounded-xl bg-white" />
+            <p className="font-extrabold text-gold mt-3">امسح الكود وتابعنا على انستقرام</p>
+          </a>
         </div>
         <div className="md:col-span-3">
           {done ? <div className="card rounded-2xl p-10 text-center"><CheckCircle2 className="w-14 h-14 mx-auto text-gold" /><p className="font-black text-xl mt-4">تم إرسال رسالتك بنجاح</p><p className="text-cream/60 text-sm mt-2">شكراً لتواصلك مع EI STORE</p></div> : (

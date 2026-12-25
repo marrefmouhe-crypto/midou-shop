@@ -1,6 +1,6 @@
 export const WHATSAPP = "0777 33 96 67";
 export const WHATSAPP_URL = "https://wa.me/213777339667";
-export const INSTAGRAM = ""; // اسم حساب الانستقرام بدون @
+export const INSTAGRAM = "ei.store.1"; // اسم حساب الانستقرام بدون @
 export const fmt = (n: number) => `${Number(n || 0).toLocaleString("fr-DZ")} دج`;
 export const CATEGORIES: [string, string][] = [["women", "عطور نسائية"], ["men", "عطور رجالية"], ["watches", "ساعات"], ["acc_women", "إكسسوارات نسائية"], ["acc_men", "إكسسوارات رجالية"], ["packs", "طقم إكسسوارات (Pack)"]];
 export const CATEGORY_LABEL: Record<string, string> = { ...Object.fromEntries(CATEGORIES), unisex: "عطور للجنسين" };
